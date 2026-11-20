@@ -19,14 +19,15 @@ type IndexingStrategy struct {
 	GraphEnabled bool `yaml:"graph_enabled" json:"graph_enabled" extensions:"x-agent"`
 }
 
-// DefaultIndexingStrategy returns the default strategy matching the legacy behavior:
-// vector and keyword indexing enabled, wiki and graph disabled.
+// DefaultIndexingStrategy returns the default strategy.
+// [local customization] GraphEnabled is turned on by default for this deployment
+// so newly created knowledge bases extract entity/relations into Neo4j automatically.
 func DefaultIndexingStrategy() IndexingStrategy {
 	return IndexingStrategy{
 		VectorEnabled:  true,
 		KeywordEnabled: true,
 		WikiEnabled:    false,
-		GraphEnabled:   false,
+		GraphEnabled:   true,
 	}
 }
 

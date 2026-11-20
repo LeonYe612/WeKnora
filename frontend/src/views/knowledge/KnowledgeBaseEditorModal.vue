@@ -1012,7 +1012,7 @@ const initFormData = (type: 'document' | 'faq' = 'document') => {
       language: ''
     },
     nodeExtractConfig: {
-      enabled: false,
+      enabled: true,
       text: '',
       tags: [] as string[],
       nodes: [] as Array<{
@@ -1055,7 +1055,7 @@ const initFormData = (type: 'document' | 'faq' = 'document') => {
       vectorEnabled: true,
       keywordEnabled: true,
       wikiEnabled: false,
-      graphEnabled: false,
+      graphEnabled: true,
     },
     // Vector-store binding. Empty string means "use the env-configured
     // store"; create mode defaults to that, edit mode loads the
@@ -1697,7 +1697,7 @@ const buildSubmitData = () => {
       vector_enabled: formData.value.indexingStrategy?.vectorEnabled ?? true,
       keyword_enabled: formData.value.indexingStrategy?.keywordEnabled ?? true,
       wiki_enabled: formData.value.indexingStrategy?.wikiEnabled ?? false,
-      graph_enabled: formData.value.indexingStrategy?.graphEnabled ?? false,
+      graph_enabled: formData.value.indexingStrategy?.graphEnabled ?? true,
     }
   }
 
@@ -1803,7 +1803,7 @@ const doSubmit = async () => {
           vector_enabled: formData.value.indexingStrategy?.vectorEnabled ?? true,
           keyword_enabled: formData.value.indexingStrategy?.keywordEnabled ?? true,
           wiki_enabled: formData.value.indexingStrategy?.wikiEnabled ?? false,
-          graph_enabled: formData.value.indexingStrategy?.graphEnabled ?? false,
+          graph_enabled: formData.value.indexingStrategy?.graphEnabled ?? true,
         }
       }
       // 图片分类配置：buildSubmitData 只在与快照有差异时才产出该字段，带上即

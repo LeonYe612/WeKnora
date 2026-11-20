@@ -1,14 +1,4 @@
 builtin_models:
-  - id: builtin-llm-default
-    type: KnowledgeQA
-    source: remote
-    is_default: true
-    name: ${LLM_MODEL_NAME}
-    parameters:
-      base_url: ${LLM_BASE_URL}
-      api_key: ${LLM_API_KEY}
-      provider: ${LLM_PROVIDER}
-
   - id: builtin-embedding-default
     type: Embedding
     source: remote

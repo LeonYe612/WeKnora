@@ -74,10 +74,11 @@ services:
     working_dir: /app
     # 用轮询热重载脚本（bind mount 上 inotify 不可用，air/gowatch 均收不到事件）
     command: ["/bin/sh", "/app/deploy/devstack/dev-run.sh"]
-    # 生产 .env 打底（模型 key / SSRF 白名单 / embedding 地址等继承），
-    # 下方 environment 覆盖全部连接目标 —— environment 优先级高于 env_file。
+    # dev 独立 env（生产 .env 的副本，仅本机保留、已被 .gitignore 的 `.*` 忽略）。
+    # 与生产解耦：在 dev 里改任何变量都不会影响生产容器重建时读到的值。
+    # 下方 environment 再覆盖全部连接目标 —— environment 优先级高于 env_file。
     env_file:
-      - ../../.env
+      - ./.env.devstack
     environment:
       TZ: Asia/Shanghai
       GIN_MODE: debug
